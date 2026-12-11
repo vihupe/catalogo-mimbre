@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catálogo de Mimbre Natural | Córdoba Capital</title>
+  <style>
+    :root {
+      --bg-cream: #FAF7F2;
+      --card-bg: #FFFFFF;
+      --sand-light: #F2EBE1;
+      --wicker-primary: #9C6644;
+      --wicker-dark: #583823;
+      --olive-accent: #5C6B52;
+      --text-main: #2D241E;
+      --text-muted: #6E5D52;
+      --border-soft: #E6DDD0;
+      --shadow-card: 0 10px 30px rgba(88, 56, 35, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      overflow-x: hidden;
+      overflow-y: auto;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, #F4ECE1 0%, #EAE0D2 100%);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 3.5rem 1.5rem 3rem;
+      text-align: center;
+    }
+
+    .badge-top {
+      display: inline-block;
+      background-color: var(--olive-accent);
+      color: #FFF;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    header h1 {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      color: var(--wicker-dark);
+      margin-bottom: 0.75rem;
+      font-weight: 700;
+    }
+
+    header p {
+      max-width: 640px;
+      margin: 0 auto 1.5rem;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    .delivery-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .pill {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      padding: 0.45rem 1rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--wicker-dark);
+    }
+
+    .pill.notice {
+      background-color: #FFFDF9;
+      border-color: #D9C8B4;
+      color: var(--wicker-primary);
+      font-weight: 600;
+    }
+
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 4rem;
+    }
+
+    .grid-catalogo {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 36px rgba(88, 56, 35, 0.13);
+    }
+
+    .card-img-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      background-color: var(--sand-light);
+      overflow: hidden;
+    }
+
+    .card-img-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .card:hover .card-img-wrapper img {
+      transform: scale(1.03);
+    }
+
+    .tag-ambiente {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(45, 36, 30, 0.78);
+      color: #FFF;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.3rem 0.75rem;
+      border-radius: 6px;
+      z-index: 2;
+    }
+
+    .photo-disclaimer {
+      background-color: #F7F2EA;
+      border-bottom: 1px solid var(--border-soft);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-style: italic;
+      padding: 0.45rem 1rem;
+      text-align: center;
+    }
+
+    .card-body {
+      padding: 1.5rem 1.6rem 1.6rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .card-category {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--wicker-primary);
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .card-title {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 1.38rem;
+      color: var(--wicker-dark);
+      margin-bottom: 0.65rem;
+      line-height: 1.25;
+    }
+
+    .card-desc {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      margin-bottom: 1.15rem;
+    }
+
+    .features-list {
+      list-style: none;
+      margin-bottom: 1.25rem;
+      padding-top: 0.9rem;
+      border-top: 1px dashed var(--border-soft);
+    }
+
+    .features-list li {
+      font-size: 0.89rem;
+      color: var(--text-main);
+      margin-bottom: 0.45rem;
+      padding-left: 1.25rem;
+      position: relative;
+    }
+
+    .features-list li::before {
+      content: "•";
+      color: var(--wicker-primary);
+      font-weight: bold;
+      position: absolute;
+      left: 0;
+    }
+
+    .price-box {
+      background-color: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      margin-top: auto;
+      margin-bottom: 1.2rem;
+    }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+      padding: 0.25rem 0;
+    }
+
+    .price-row:not(:last-child) {
+      border-bottom: 1px solid #EAE2D6;
+    }
+
+    .price-row span {
+      color: var(--text-muted);
+    }
+
+    .price-row strong {
+      color: var(--wicker-dark);
+      font-weight: 700;
+    }
+
+    .price-row.promo strong {
+      color: var(--olive-accent);
+    }
+
+    .btn-consultar {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background-color: var(--wicker-primary);
+      color: #FFF;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-consultar:hover {
+      background-color: var(--wicker-dark);
+    }
+
+    .info-banner {
+      margin-top: 3rem;
+      background-color: var(--sand-light);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 1.75rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .info-item h3 {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 1.1rem;
+      color: var(--wicker-dark);
+      margin-bottom: 0.35rem;
+    }
+
+    .info-item p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-soft);
+    }
+
+    footer p + p {
+      margin-top: 0.35rem;
+      font-style: italic;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background-color: var(--wicker-dark);
+      color: #FFF;
+      padding: 0.85rem 1.25rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(12px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 100;
+    }
+
+    .toast.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <span class="badge-top">Artesanal • 100% Natural</span>
+    <h1>Catálogo de Mimbre Natural</h1>
+    <p>Piezas tejidas artesanalmente en mimbre crudo sin barniz ni tratamientos químicos. Ideales para decorar, organizar y regalar.</p>
+    <div class="delivery-pills">
+      <div class="pill">Venta por encargo (24/48 hs)</div>
+      <div class="pill">Retiro sin cargo en B° Panamericano (Córdoba)</div>
+      <div class="pill">Envíos a domicilio según distancia</div>
+      <div class="pill notice">Imágenes ilustrativas (todos los productos se entregan vacíos)</div>
+    </div>
+  </header>
+
+  <main>
+    <section class="grid-catalogo">
+
+      <!-- 1. CANASTO MATERO -->
+      <article class="card">
+        <div class="card-img-wrapper">
+          <span class="tag-ambiente">Aire Libre y Regalería</span>
+          <img src="canasto-matero-picnic.jpg" alt="Canasto matero de mimbre natural al aire libre" />
+        </div>
+        <div class="photo-disclaimer">Imagen ilustrativa: se vende únicamente el canasto vacío (no incluye termo, mate ni accesorios).</div>
+        <div class="card-body">
+          <span class="card-category">Aire Libre y Regalería</span>
+          <h2 class="card-title">Canasto Matero Reforzado</h2>
+          <p class="card-desc">Diseño clásico ovalado con doble manija circular reforzada. Cómodo, liviano y con base estable para llevar al parque, las sierras o de picnic.</p>
+          <ul class="features-list">
+            <li>Capacidad amplia para termo grande (tipo Stanley), mate, yerbera, azucarera y panificados.</li>
+            <li>Mimbre 100% natural sin barniz (apto para dejar rústico o barnizar a gusto).</li>
+            <li>Tejido firme con ataduras reforzadas en ambas asas para traslado seguro.</li>
+            <li>Se entrega vacío, sin elementos en su interior.</li>
+          </ul>
+          <div class="price-box">
+            <div class="price-row">
+              <span>Unidad estándar</span>
+              <strong>$26.500</strong>
+            </div>
+            <div class="price-row promo">
+              <span>Llevando 2 o más</span>
+              <strong>Consultar promo</strong>
+            </div>
+          </div>
+          <button type="button" class="btn-consultar" onclick="encargarPorWhatsApp('Canasto Matero Reforzado ($26.500)', 'canasto-matero-picnic.jpg')">Encargar Canasto Matero</button>
+        </div>
+      </article>
+
+      <!-- 2. PANTALLA COLGANTE CALADA -->
+      <article class="card">
+        <div class="card-img-wrapper">
+          <span class="tag-ambiente">Iluminación y Deco</span>
+          <img src="pantalla-calada.jpg" alt="Pantalla colgante calada de mimbre natural" />
+        </div>
+        <div class="photo-disclaimer">Imagen ilustrativa: se entrega solo la pantalla de mimbre (no incluye cable, portalámparas ni foco).</div>
+        <div class="card-body">
+          <span class="card-category">Iluminación Nórdica / Boho</span>
+          <h2 class="card-title">Pantalla Colgante Calada</h2>
+          <p class="card-desc">Tejido abierto geométrico que proyecta un juego de luces y sombras cálido. Transforma comedores, livings, quinchos y locales comerciales.</p>
+          <ul class="features-list">
+            <li>Súper liviana: no requiere refuerzos especiales en el techo.</li>
+            <li>Apta para usar como pantalla colgante o cubre platos decorativo.</li>
+            <li>Se entrega únicamente la estructura de mimbre (sin kit eléctrico).</li>
+          </ul>
+          <div class="price-box">
+            <div class="price-row">
+              <span>Medida 30 x 30 cm</span>
+              <strong>$24.000</strong>
+            </div>
+            <div class="price-row">
+              <span>Medida 40 x 40 cm</span>
+              <strong>$33.000</strong>
+            </div>
+          </div>
+          <button type="button" class="btn-consultar" onclick="encargarPorWhatsApp('Pantalla Colgante Calada', 'pantalla-calada.jpg')">Encargar Pantalla</button>
+        </div>
+      </article>
+
+      <!-- 3. CANASTOS PORTAMACETAS / CESTOS -->
+      <article class="card">
+        <div class="card-img-wrapper">
+          <span class="tag-ambiente">Hogar y Plantas</span>
+          <img src="maceteros-mimbre.jpg" alt="Canastos portamacetas de mimbre natural" />
+        </div>
+        <div class="photo-disclaimer">Imagen ilustrativa: se entregan vacíos (no incluyen plantas ni macetas internas).</div>
+        <div class="card-body">
+          <span class="card-category">Jardín Interior y Orden</span>
+          <h2 class="card-title">Canastos Portamacetas / Cestos</h2>
+          <p class="card-desc">Canastos cilíndricos versátiles con detalle de guarda en tono tostado. Funcionan como cubremacetas, cestos de baño o guarda juguetes.</p>
+          <ul class="features-list">
+            <li>Disponibles por unidad o en set escalonado de 3 tamaños.</li>
+            <li>Mimbre natural respirable y resistente al uso diario.</li>
+            <li>Se entregan vacíos; se recomienda usar plato base si se colocan plantas.</li>
+          </ul>
+          <div class="price-box">
+            <div class="price-row">
+              <span>Chico (20x20) / Mediano (25x25)</span>
+              <strong>$14.500 / $17.500</strong>
+            </div>
+            <div class="price-row">
+              <span>Grande (30x30 cm)</span>
+              <strong>$22.000</strong>
+            </div>
+            <div class="price-row promo">
+              <span>Promo Set x3 medidas</span>
+              <strong>$49.000</strong>
+            </div>
+          </div>
+          <button type="button" class="btn-consultar" onclick="encargarPorWhatsApp('Canastos Portamacetas / Cestos', 'maceteros-mimbre.jpg')">Encargar Maceteros</button>
+        </div>
+      </article>
+
+      <!-- 4. BANDEJA CON BASE RÍGIDA -->
+      <article class="card">
+        <div class="card-img-wrapper">
+          <span class="tag-ambiente">Desayunos y Gastronomía</span>
+          <img src="bandeja-mimbre.jpg" alt="Bandeja rectangular de mimbre natural" />
+        </div>
+        <div class="photo-disclaimer">Imagen ilustrativa: se vende solo la bandeja vacía (no incluye vajilla ni alimentos).</div>
+        <div class="card-body">
+          <span class="card-category">Mesa y Emprendimientos</span>
+          <h2 class="card-title">Bandeja con Base Rígida</h2>
+          <p class="card-desc">Bandejas rectangulares firmes y estables. Ideales para servir desayunos, usar como panera, organizar mesadas o armar boxes de regalo.</p>
+          <ul class="features-list">
+            <li>Base rígida plana que brinda estabilidad para tazas y frascos.</li>
+            <li>Descuentos especiales por packs x5 o x10 para cafeterías y regalerías.</li>
+            <li>Se entrega vacía; limpiar con paño seco o apenas húmedo (no sumergir).</li>
+          </ul>
+          <div class="price-box">
+            <div class="price-row">
+              <span>Chica (30 x 20 x 6 cm)</span>
+              <strong>$11.500</strong>
+            </div>
+            <div class="price-row">
+              <span>Grande (35 x 25 x 6 cm)</span>
+              <strong>$13.500</strong>
+            </div>
+          </div>
+          <button type="button" class="btn-consultar" onclick="encargarPorWhatsApp('Bandeja con Base Rígida', 'bandeja-mimbre.jpg')">Encargar Bandejas</button>
+        </div>
+      </article>
+
+      <!-- 5. CANASTO VERDULERO / EXHIBIDOR -->
+      <article class="card">
+        <div class="card-img-wrapper">
+          <span class="tag-ambiente">Cocina y Comercios</span>
+          <img src="canasto-verdulero.jpg" alt="Canasto verdulero de mimbre natural" />
+        </div>
+        <div class="photo-disclaimer">Imagen ilustrativa: se entrega el canasto vacío (no incluye frutas ni verduras).</div>
+        <div class="card-body">
+          <span class="card-category">Organización y Exhibición</span>
+          <h2 class="card-title">Canasto Verdulero / Exhibidor</h2>
+          <p class="card-desc">Canasto amplio con manija superior arqueada de gran resistencia. Pensado para conservar frutas y verduras ventiladas o exhibir productos en comercios.</p>
+          <ul class="features-list">
+            <li>Tejido ventilado que ayuda a conservar alimentos frescos por más tiempo.</li>
+            <li>Muy utilizado en panaderías, dietéticas, verdulerías y cocinas.</li>
+            <li>Se entrega vacío; consultar precios mayoristas por cantidad.</li>
+          </ul>
+          <div class="price-box">
+            <div class="price-row">
+              <span>Panadero (40 x 30 x 13 cm)</span>
+              <strong>$19.500</strong>
+            </div>
+            <div class="price-row">
+              <span>Verdulero 40 cm / 50 cm</span>
+              <strong>$25.000 / $29.500</strong>
+            </div>
+          </div>
+          <button type="button" class="btn-consultar" onclick="encargarPorWhatsApp('Canasto Verdulero / Exhibidor', 'canasto-verdulero.jpg')">Encargar Verdulero</button>
+        </div>
+      </article>
+
+    </section>
+
+    <section class="info-banner">
+      <div class="info-item">
+        <h3>1. Modalidad por Encargo</h3>
+        <p>Trabajamos a pedido con entregas programadas cada 24 a 48 hs. Al ser mimbre natural sin tratamiento, cada pieza conserva su veta y tono artesanal.</p>
+      </div>
+      <div class="info-item">
+        <h3>2. Retiro Sin Cargo</h3>
+        <p>Podés retirar tu pedido sin costo adicional por nuestro punto fijo en <strong>Barrio Panamericano</strong> (Zona Norte, Córdoba Capital), coordinando día y horario.</p>
+      </div>
+      <div class="info-item">
+        <h3>3. Envíos a Domicilio</h3>
+        <p>Realizamos envíos dentro de Córdoba Capital. Pasarnos tu barrio al consultar y te cotizamos el valor exacto del traslado según distancia.</p>
+      </div>
+      <div class="info-item">
+        <h3>4. Aclaración sobre Fotos</h3>
+        <p>Todas las fotografías ambientadas son ilustrativas para mostrar tamaño y uso. <strong>Todos los productos se entregan vacíos</strong> y sin accesorios decorativos.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Catálogo de Productos Artesanales en Mimbre Natural • Córdoba Capital, Argentina</p>
+    <p>Las imágenes son ilustrativas. Los canastos, bandejas y pantallas se entregan vacíos y sin elementos adicionales.</p>
+  </footer>
+
+  <div id="toast" class="toast">Texto copiado y abriendo WhatsApp...</div>
+
+  <script>
+    function encargarPorWhatsApp(producto, nombreArchivoImagen) {
+      const telefono = '5493513887623';
+      let urlImagen = '';
+
+      // Si el catálogo está publicado en internet (http/https), arma la URL completa de la foto para vista previa en WhatsApp
+      if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+        urlImagen = new URL(nombreArchivoImagen, window.location.href).href;
+      }
+
+      let texto = 'Hola! Me interesa encargar: ' + producto + '. Quisiera consultar disponibilidad y coordinación de entrega.';
+      if (urlImagen) {
+        texto += '\nFoto de referencia: ' + urlImagen;
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(texto).catch(function () {});
+      } else {
+        const areaTemp = document.createElement('textarea');
+        areaTemp.value = texto;
+        document.body.appendChild(areaTemp);
+        areaTemp.select();
+        document.execCommand('copy');
+        document.body.removeChild(areaTemp);
+      }
+
+      const toast = document.getElementById('toast');
+      toast.textContent = 'Texto copiado. Abriendo WhatsApp...';
+      toast.classList.add('visible');
+      setTimeout(function () {
+        toast.classList.remove('visible');
+      }, 3000);
+
+      const urlWhatsApp = 'https://wa.me/' + telefono + '?text=' + encodeURIComponent(texto);
+      window.open(urlWhatsApp, '_blank', 'noopener,noreferrer');
+    }
+  </script>
+
+</body>
+</html>
